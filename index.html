@@ -3,203 +3,348 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghaith G,B | Premium Barbershop</title>
 
-<title>Ghaith G,B Barbershop | Penzberg</title>
-
-<meta name="description" content="Ghaith G,B Barbershop in Penzberg. Hairstyling, Haare färben und Augenbrauen zupfen. Jetzt anrufen!">
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --gold: #c9a45c;
-  --dark: #101010;
-  --light: #f5f0e7;
+  --gold: #d0ad6b;
+  --black: #090909;
+  --white: #f5f0e7;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  scroll-behavior: smooth;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-  background: var(--dark);
+  background: var(--black);
   color: white;
-  font-family: 'Montserrat', sans-serif;
+  font-family: Montserrat, sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--gold);
+  z-index: 9999;
+  box-shadow: 0 0 15px var(--gold);
 }
 
 /* NAVIGATION */
 
 nav {
-  height: 85px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
   padding: 0 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: absolute;
-  width: 100%;
-  z-index: 10;
-  background: rgba(0,0,0,.45);
-  backdrop-filter: blur(8px);
+  z-index: 1000;
+  background: #080808aa;
+  backdrop-filter: blur(15px);
+  transition: .4s;
+}
+
+nav.scrolled {
+  height: 65px;
+  background: #080808f5;
+  box-shadow: 0 5px 25px #0008;
 }
 
 .logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
   color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 2px;
+  font: 700 29px 'Cormorant Garamond';
+  letter-spacing: 3px;
 }
 
-nav a {
-  text-decoration: none;
+.logo small {
+  display: block;
+  font: 9px Montserrat;
+  letter-spacing: 4px;
   color: white;
-  margin-left: 28px;
-  font-size: 12px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 30px;
+}
+
+.navlinks a {
+  font-size: 10px;
   letter-spacing: 2px;
   transition: .3s;
 }
 
-nav a:hover {
-  color: var(--gold);
-}
+.navlinks a:hover { color: var(--gold); }
 
 /* HERO */
 
 .hero {
-  min-height: 780px;
-  height: 100vh;
-  max-height: 950px;
+  min-height: 100vh;
   display: flex;
   align-items: center;
+  padding: 140px 10%;
   position: relative;
+  overflow: hidden;
+
   background:
-    linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.28)),
-    url('ghaith-barbershop-interior.jpg') center/cover no-repeat;
-  padding: 120px 10%;
+    linear-gradient(90deg, #000e, #0008, #0004),
+    url('ghaith-barbershop-interior.jpg')
+    center/cover fixed;
 }
 
 .hero-content {
-  max-width: 700px;
-  animation: appear 1.4s ease;
+  position: relative;
+  z-index: 5;
+  animation: entrance 1.4s ease;
 }
 
 .eyebrow {
   color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 12px;
+  letter-spacing: 6px;
+  font-size: 11px;
   margin-bottom: 25px;
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(55px, 8vw, 105px);
-  line-height: .98;
-  font-weight: 600;
+  font: 500 clamp(65px, 10vw, 130px)/.9 'Cormorant Garamond';
 }
 
 h1 span {
   color: var(--gold);
+  display: block;
+  font-style: italic;
 }
 
 .hero p {
+  max-width: 430px;
   color: #ddd;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 2;
   margin: 30px 0;
-  max-width: 450px;
 }
 
-.button {
+.btn {
   display: inline-block;
-  padding: 17px 30px;
-  background: var(--gold);
-  color: #111;
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  transition: .3s;
-  border: 1px solid var(--gold);
-}
-
-.button:hover {
-  background: transparent;
-  color: var(--gold);
-  transform: translateY(-4px);
-}
-
-.button-outline {
-  background: transparent;
-  color: white;
-  margin-left: 12px;
-}
-
-.button-outline:hover {
   background: var(--gold);
   color: black;
+  padding: 17px 27px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transition: .4s;
+  margin: 5px;
+  position: relative;
+  overflow: hidden;
 }
 
-/* INFO BAR */
+.btn:hover {
+  background: transparent;
+  color: var(--gold);
+  outline: 1px solid var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #d0ad6b55;
+}
 
-.info-bar {
+.btn:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: #ffffff55;
+  transform: skewX(-25deg);
+  transition: .5s;
+}
+
+.btn:hover:after { left: 150%; }
+
+/* ANIMIERTE SCHERE */
+
+.scissors {
+  position: absolute;
+  right: 15%;
+  top: 27%;
+  width: 160px;
+  filter: drop-shadow(0 0 18px #d0ad6b66);
+  animation: floatScissors 5s infinite ease-in-out;
+}
+
+.blade {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: snip 1s infinite alternate ease-in-out;
+}
+
+.blade.two { animation-delay: .15s; }
+
+@keyframes snip {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+
+@keyframes floatScissors {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-25px) rotate(8deg); }
+}
+
+/* BARBER POLE */
+
+.pole {
+  position: absolute;
+  right: 5%;
+  top: 38%;
+  width: 25px;
+  height: 160px;
+  border: 3px solid white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 20px var(--gold);
+}
+
+.pole:before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: repeating-linear-gradient(
+    135deg,
+    #c52d2d 0 13px,
+    white 13px 26px,
+    #254d8a 26px 39px
+  );
+  animation: barberSpin 2s linear infinite;
+}
+
+@keyframes barberSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* GOLDENE PARTIKEL */
+
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+  animation: sparkle 4s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+  0%,100% { opacity: 0; transform: scale(.2); }
+  50% { opacity: 1; transform: scale(1.7); }
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay1 { transition-delay: .15s; }
+.delay2 { transition-delay: .3s; }
+
+/* SCROLL HINWEIS */
+
+.scroll {
+  position: absolute;
+  bottom: 35px;
+  left: 10%;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.scroll span {
+  display: block;
+  width: 1px;
+  height: 45px;
+  background: var(--gold);
+  margin: 12px auto;
+  animation: scrollDown 1.5s infinite;
+}
+
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* STATS */
+
+.stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: #191919;
-  padding: 38px 8%;
-  border-bottom: 1px solid #333;
+  grid-template-columns: repeat(3,1fr);
+  padding: 40px 8%;
+  background: #151515;
+  text-align: center;
 }
 
-.info-item {
-  text-align: center;
+.stat {
   border-right: 1px solid #444;
 }
 
-.info-item:last-child {
-  border: none;
-}
+.stat:last-child { border: 0; }
 
-.info-item h3 {
+.stat strong {
+  display: block;
+  font: 40px 'Cormorant Garamond';
   color: var(--gold);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
 }
 
-.info-item p {
-  color: #aaa;
-  font-size: 11px;
+.stat p {
+  font-size: 9px;
   letter-spacing: 2px;
-  margin-top: 8px;
+  color: #aaa;
 }
 
-/* GENERAL */
+/* SECTIONS */
 
-section {
-  padding: 110px 10%;
-}
+section { padding: 110px 9%; }
 
-.section-label {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 5px;
+.section-title {
   text-align: center;
+  font: 60px 'Cormorant Garamond';
   margin-bottom: 20px;
 }
 
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(42px, 6vw, 65px);
+.section-title span { color: var(--gold); }
+
+.subtitle {
   text-align: center;
-  margin-bottom: 25px;
-  font-weight: 500;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
 }
 
-.gold-line {
-  height: 2px;
-  width: 65px;
+.line {
+  height: 1px;
+  width: 70px;
   background: var(--gold);
   margin: 25px auto 55px;
 }
@@ -207,47 +352,61 @@ section {
 /* SERVICES */
 
 .services {
-  background: var(--light);
-  color: #171717;
+  background: var(--white);
+  color: #111;
 }
+
+.services .section-title { color: #111; }
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
 }
 
-.service-card {
+.service {
   padding: 45px 25px;
   text-align: center;
-  border: 1px solid #d5c9b5;
-  transition: .4s;
-  background: #fffdf8;
+  border: 1px solid #d5c6a9;
+  background: white;
+  transition: .5s;
+  position: relative;
+  overflow: hidden;
 }
 
-.service-card:hover {
-  transform: translateY(-10px);
-  background: #171717;
+.service:hover {
+  background: #111;
   color: white;
-  border-color: var(--gold);
+  transform: translateY(-15px) rotate(-1deg);
+  box-shadow: 0 20px 40px #0003;
 }
 
-.service-icon {
-  color: var(--gold);
+.service .icon {
   font-size: 38px;
-  margin-bottom: 22px;
+  color: var(--gold);
+  margin-bottom: 25px;
+  display: inline-block;
 }
 
-.service-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
-  margin-bottom: 12px;
+.service:hover .icon {
+  animation: iconMove .6s;
 }
 
-.service-card p {
-  color: #999;
+@keyframes iconMove {
+  0% { transform: rotate(0); }
+  50% { transform: rotate(-25deg) scale(1.3); }
+  100% { transform: rotate(0); }
+}
+
+.service h3 {
+  font: 30px 'Cormorant Garamond';
+  margin-bottom: 15px;
+}
+
+.service p {
+  color: #888;
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 2;
 }
 
 /* ABOUT */
@@ -260,229 +419,197 @@ section {
 }
 
 .about-image {
-  min-height: 450px;
+  height: 450px;
   background: url('ghaith-barbershop-interior.jpg') center/cover;
   border: 1px solid var(--gold);
-  box-shadow: 20px 20px 0 #272016;
+  box-shadow: 15px 15px 0 #302516;
+  transition: .7s;
+}
+
+.about-image:hover {
+  transform: scale(1.035) rotate(1deg);
+  box-shadow: 20px 20px 0 #49391e;
 }
 
 .about-text h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 52px;
+  font: 60px 'Cormorant Garamond';
   margin-bottom: 25px;
 }
 
-.about-text h2 span {
-  color: var(--gold);
-}
+.about-text h2 span { color: var(--gold); }
 
 .about-text p {
   color: #aaa;
-  line-height: 2;
-  font-size: 14px;
+  line-height: 2.2;
+  font-size: 13px;
 }
 
-/* RATING */
+/* BEWERTUNGEN */
 
 .rating {
   text-align: center;
-  background: #191919;
+  background: #151515;
+  overflow: hidden;
+}
+
+.rating-number {
+  font: 100px 'Cormorant Garamond';
+  color: var(--gold);
 }
 
 .stars {
   color: var(--gold);
-  font-size: 35px;
-  letter-spacing: 5px;
-  margin: 20px 0;
+  font-size: 32px;
+  letter-spacing: 7px;
+  animation: starGlow 2s infinite alternate;
 }
 
-.rating-number {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 75px;
-  color: var(--gold);
+@keyframes starGlow {
+  from { text-shadow: 0 0 2px var(--gold); }
+  to { text-shadow: 0 0 20px var(--gold); }
 }
 
 .rating p {
-  color: #aaa;
-  font-size: 13px;
+  color: #999;
+  font-size: 12px;
+  margin-top: 20px;
 }
 
-/* CONTACT */
+/* KONTAKT */
 
 .contact {
-  background: #eee8dd;
-  color: #171717;
-  text-align: center;
+  background: var(--white);
+  color: #111;
 }
 
-.contact .section-title {
-  color: #171717;
-}
+.contact .section-title { color: #111; }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  margin-bottom: 45px;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
 }
 
 .contact-card {
-  padding: 35px 20px;
   background: white;
-  border: 1px solid #d8c8a9;
+  padding: 35px;
+  text-align: center;
+  border: 1px solid #ddd0b6;
+  transition: .4s;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 30px #0002;
 }
 
 .contact-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
+  font: 30px 'Cormorant Garamond';
   margin-bottom: 15px;
 }
 
 .contact-card p {
-  color: #666;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 2;
+  color: #777;
 }
 
-.contact-card a {
-  color: #987638;
-  text-decoration: none;
-}
-
-/* MAP */
+.contact-card a { color: #987638; }
 
 .map {
   width: 100%;
   height: 350px;
   border: 0;
-  display: block;
   filter: grayscale(100%);
 }
 
 /* FOOTER */
 
 footer {
-  padding: 50px 20px;
+  padding: 60px 20px;
   text-align: center;
-  background: #101010;
-}
-
-footer .logo {
-  margin-bottom: 15px;
+  background: #080808;
 }
 
 footer p {
-  font-size: 11px;
   color: #777;
+  font-size: 11px;
   line-height: 2;
+  margin-top: 20px;
 }
 
-/* ANIMATIONS */
+/* ZURÜCK NACH OBEN */
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.reveal {
+.top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 100;
+  background: var(--gold);
+  color: black;
+  padding: 14px 18px;
   opacity: 0;
-  transform: translateY(35px);
-  transition: all .9s ease;
+  pointer-events: none;
+  transition: .4s;
 }
 
-.reveal.visible {
+.top.show {
   opacity: 1;
-  transform: translateY(0);
+  pointer-events: auto;
 }
 
-/* MOBILE */
+/* EINGANGSANIMATION */
 
-@media(max-width: 750px) {
-  nav {
-    padding: 0 5%;
-    height: 70px;
-  }
+@keyframes entrance {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-  .logo {
-    font-size: 21px;
-  }
+/* HANDY */
 
-  nav a {
-    display: none;
-  }
+@media(max-width:750px) {
+  nav { padding: 0 5%; }
+  .navlinks { gap: 10px; }
+  .navlinks a { font-size: 8px; }
+  .hero { padding: 130px 7%; background-attachment: scroll; }
+  .scissors { width: 90px; right: 12%; top: 20%; }
+  .pole { right: 5%; height: 120px; }
+  .stats { padding: 30px 2%; }
+  .stat strong { font-size: 27px; }
+  .stat p { font-size: 8px; letter-spacing: 1px; }
+  section { padding: 75px 7%; }
+  .section-title { font-size: 44px; }
+  .service-grid { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .about-image { height: 300px; }
+  .about-text h2 { font-size: 45px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .rating-number { font-size: 70px; }
+}
 
-  .hero {
-    min-height: 700px;
-    height: 90vh;
-    padding: 100px 7%;
-    background-position: center;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  .hero p {
-    font-size: 13px;
-  }
-
-  .button {
-    padding: 15px 18px;
-    font-size: 10px;
-  }
-
-  .info-bar {
-    padding: 30px 3%;
-  }
-
-  .info-item h3 {
-    font-size: 22px;
-  }
-
-  .info-item p {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  section {
-    padding: 75px 7%;
-  }
-
-  .service-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-
-  .about-image {
-    min-height: 300px;
-  }
-
-  .about-text h2 {
-    font-size: 43px;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .rating-number {
-    font-size: 60px;
-  }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="logo">GHAITH G,B</div>
-  <div>
+<div id="progress"></div>
+
+<nav id="nav">
+  <a class="logo" href="#home">
+    GHAITH G,B
+    <small>BARBERSHOP · PENZBERG</small>
+  </a>
+
+  <div class="navlinks">
     <a href="#home">HOME</a>
     <a href="#services">SERVICES</a>
     <a href="#about">ÜBER UNS</a>
@@ -490,102 +617,119 @@ footer p {
   </div>
 </nav>
 
-<!-- HERO -->
-
 <header class="hero" id="home">
+
   <div class="hero-content">
-    <div class="eyebrow">BARBERSHOP · PENZBERG</div>
+    <div class="eyebrow">PREMIUM BARBERSHOP · PENZBERG</div>
 
     <h1>
-      STYLE.<br>
-      CLASS.<br>
+      STYLE.
       <span>PRECISION.</span>
+      CLASS.
     </h1>
 
     <p>
       Willkommen bei Ghaith G,B Barbershop.
-      Entdecke professionelles Hairstyling
-      und deinen persönlichen Style in Penzberg.
+      Professionelles Hairstyling und dein
+      persönlicher Style in Penzberg.
     </p>
 
-    <a class="button" href="tel:088569375418">
-      JETZT ANRUFEN
+    <a class="btn" href="tel:088569375418">
+      ☎ JETZT ANRUFEN
     </a>
 
-    <a class="button button-outline"
-       href="#services">
-      SERVICES
+    <a class="btn" href="#services">
+      SERVICES ENTDECKEN ↓
     </a>
   </div>
+
+  <!-- ANIMIERTE SCHERE -->
+
+  <svg class="scissors" viewBox="0 0 220 220" fill="none">
+    <circle cx="58" cy="160" r="25" stroke="#d8b875" stroke-width="8"/>
+    <circle cx="58" cy="72" r="25" stroke="#d8b875" stroke-width="8"/>
+
+    <g class="blade">
+      <path d="M78 83 L190 20 L204 24 L91 112"
+      stroke="#f0d79c" stroke-width="9" stroke-linecap="round"/>
+    </g>
+
+    <g class="blade two">
+      <path d="M78 148 L190 202 L205 197 L91 110"
+      stroke="#c9a45c" stroke-width="9" stroke-linecap="round"/>
+    </g>
+
+    <circle cx="87" cy="111" r="8" fill="#f0d79c"/>
+  </svg>
+
+  <div class="pole"></div>
+
+  <div class="scroll">
+    SCROLL TO EXPLORE
+    <span></span>
+  </div>
+
 </header>
 
-<!-- INFO -->
-
-<div class="info-bar">
-  <div class="info-item">
-    <h3>4,9 ★</h3>
+<div class="stats">
+  <div class="stat reveal">
+    <strong>4,9 ★</strong>
     <p>GOOGLE BEWERTUNG</p>
   </div>
 
-  <div class="info-item">
-    <h3>106</h3>
+  <div class="stat reveal delay1">
+    <strong>106</strong>
     <p>REZENSIONEN</p>
   </div>
 
-  <div class="info-item">
-    <h3>PENZBERG</h3>
+  <div class="stat reveal delay2">
+    <strong>PENZBERG</strong>
     <p>DEIN BARBERSHOP</p>
   </div>
 </div>
 
-<!-- SERVICES -->
-
 <section class="services" id="services">
 
-  <div class="reveal">
-    <div class="section-label">UNSERE LEISTUNGEN</div>
-    <h2 class="section-title">Unsere Services</h2>
-    <div class="gold-line"></div>
-  </div>
+  <div class="subtitle reveal">HANDWERK · STIL · PRÄZISION</div>
+
+  <h2 class="section-title reveal">
+    Unsere <span>Services</span>
+  </h2>
+
+  <div class="line"></div>
 
   <div class="service-grid">
 
-    <div class="service-card reveal">
-      <div class="service-icon">✂</div>
+    <div class="service reveal">
+      <div class="icon">✂</div>
       <h3>Hairstyling</h3>
-      <p>Professionelles Hairstyling
-      für deinen persönlichen Look.</p>
+      <p>Professionelles Hairstyling für deinen persönlichen Look.</p>
     </div>
 
-    <div class="service-card reveal">
-      <div class="service-icon">◈</div>
+    <div class="service reveal delay1">
+      <div class="icon">◈</div>
       <h3>Haare färben</h3>
-      <p>Neue Farbe und ein frischer
-      Look für dein Haar.</p>
+      <p>Eine neue Farbe und ein frischer Look für dein Haar.</p>
     </div>
 
-    <div class="service-card reveal">
-      <div class="service-icon">✧</div>
+    <div class="service reveal delay2">
+      <div class="icon">✧</div>
       <h3>Augenbrauen</h3>
-      <p>Augenbrauen professionell
-      zupfen lassen.</p>
+      <p>Augenbrauen professionell zupfen lassen.</p>
     </div>
 
   </div>
 </section>
-
-<!-- ABOUT -->
 
 <section class="about" id="about">
 
   <div class="about-image reveal"></div>
 
   <div class="about-text reveal">
-    <div class="section-label" style="text-align:left">
-      GHAITH G,B BARBERSHOP
-    </div>
+    <div class="subtitle">GHAITH G,B BARBERSHOP</div>
 
-    <h2>Dein Style.<br>
+    <h2>
+      Dein Style.
       <span>Dein Auftritt.</span>
     </h2>
 
@@ -594,52 +738,53 @@ footer p {
       in Penzberg.
 
       Entdecke unseren Salon in angenehmer
-      Atmosphäre und lass dich professionell
-      stylen.
+      Atmosphäre und informiere dich über
+      unsere Styling-Services.
     </p>
 
     <br>
 
-    <a class="button" href="tel:088569375418">
+    <a class="btn" href="tel:088569375418">
       KONTAKT AUFNEHMEN
     </a>
   </div>
 
 </section>
 
-<!-- RATING -->
-
 <section class="rating reveal">
-  <div class="section-label">KUNDENBEWERTUNGEN</div>
+
+  <div class="subtitle">KUNDENBEWERTUNGEN</div>
 
   <div class="rating-number">4,9 / 5</div>
 
   <div class="stars">★★★★★</div>
 
   <p>Basierend auf 106 Google-Rezensionen</p>
-</section>
 
-<!-- CONTACT -->
+</section>
 
 <section class="contact" id="contact">
 
-  <div class="section-label">BESUCHE UNS</div>
-  <h2 class="section-title">Wir freuen uns auf dich.</h2>
+  <div class="subtitle">BESUCHE UNS</div>
 
-  <div class="gold-line"></div>
+  <h2 class="section-title">
+    Wir freuen uns <span>auf dich.</span>
+  </h2>
+
+  <div class="line"></div>
 
   <div class="contact-grid">
 
-    <div class="contact-card">
-      <h3>Unsere Adresse</h3>
+    <div class="contact-card reveal">
+      <h3>⌖ Adresse</h3>
       <p>
         Bahnhofstraße 29<br>
         82377 Penzberg
       </p>
     </div>
 
-    <div class="contact-card">
-      <h3>Telefon</h3>
+    <div class="contact-card reveal">
+      <h3>☎ Telefon</h3>
       <p>
         <a href="tel:088569375418">
           08856 9375418
@@ -647,16 +792,16 @@ footer p {
       </p>
     </div>
 
-    <div class="contact-card">
-      <h3>Öffnungsstatus</h3>
+    <div class="contact-card reveal">
+      <h3>◷ Öffnungsstatus</h3>
       <p>
-        Laut angezeigtem Eintrag geöffnet.<br>
+        Im Screenshot als geöffnet angezeigt.<br>
         Schließt um 19:00 Uhr.
       </p>
     </div>
 
-    <div class="contact-card">
-      <h3>Standort</h3>
+    <div class="contact-card reveal">
+      <h3>✦ Standort</h3>
       <p>
         Ghaith G,B Barbershop<br>
         Penzberg, Bayern
@@ -665,53 +810,113 @@ footer p {
 
   </div>
 
-  <a class="button"
-     href="https://www.google.com/maps/search/?api=1&query=Ghaith+G+B+Barbershop+Bahnhofstraße+29+82377+Penzberg"
-     target="_blank">
-    ROUTE BERECHNEN
-  </a>
+  <center>
+    <a class="btn"
+       target="_blank"
+       href="https://www.google.com/maps/search/?api=1&query=Ghaith+G+B+Barbershop+Bahnhofstraße+29+82377+Penzberg">
+       ROUTE BERECHNEN ↗
+    </a>
+  </center>
 
 </section>
 
-<!-- MAP -->
-
 <iframe
   class="map"
-  src="https://maps.google.com/maps?q=Bahnhofstra%C3%9Fe%2029%2C%2082377%20Penzberg&t=&z=15&ie=UTF8&iwloc=&output=embed"
   loading="lazy"
-  title="Standort Ghaith G,B Barbershop">
+  title="Standort Penzberg"
+  src="https://maps.google.com/maps?q=Bahnhofstra%C3%9Fe%2029%2C%2082377%20Penzberg&z=15&output=embed">
 </iframe>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="logo">GHAITH G,B BARBERSHOP</div>
+  <div class="logo">
+    GHAITH G,B
+    <small>BARBERSHOP · PENZBERG</small>
+  </div>
 
   <p>
     Bahnhofstraße 29 · 82377 Penzberg<br>
     Telefon: 08856 9375418
   </p>
 
-  <br>
-
   <p>© 2026 Ghaith G,B Barbershop</p>
 </footer>
 
-<script>
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
+<a class="top" id="top" href="#home">↑</a>
 
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
+<script>
+
+// SCROLL-FORTSCHRITT
+
+const progress = document.getElementById("progress");
+const nav = document.getElementById("nav");
+const topBtn = document.getElementById("top");
+
+window.addEventListener("scroll", () => {
+
+  const max =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  progress.style.width =
+    (window.scrollY / max * 100) + "%";
+
+  nav.classList.toggle("scrolled", window.scrollY > 50);
+
+  topBtn.classList.toggle("show", window.scrollY > 500);
+
 });
+
+// ELEMENTE BEIM SCROLLEN EINBLENDEN
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// GOLDENE LICHTPARTIKEL
+
+const hero = document.querySelector(".hero");
+
+for (let i = 0; i < 30; i++) {
+
+  const spark = document.createElement("div");
+
+  spark.className = "spark";
+
+  spark.style.left = Math.random() * 100 + "%";
+  spark.style.top = Math.random() * 100 + "%";
+  spark.style.animationDelay = Math.random() * 5 + "s";
+  spark.style.animationDuration = 2 + Math.random() * 5 + "s";
+
+  hero.appendChild(spark);
+
+}
+
+// PARALLAX BEIM SCROLLEN
+
+window.addEventListener("scroll", () => {
+
+  if (window.scrollY < window.innerHeight) {
+
+    hero.style.backgroundPosition =
+      `center ${50 + window.scrollY * 0.035}%`;
+
+  }
+
+});
+
 </script>
 
 </body>
