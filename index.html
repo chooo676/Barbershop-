@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ghaith G,B Barbershop | Penzberg</title>
+
+<meta name="description" content="Ghaith G,B Barbershop in Penzberg. Hairstyling, Haare färben und Augenbrauen zupfen. Jetzt anrufen!">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #c9a45c;
+  --dark: #101010;
+  --light: #f5f0e7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  margin-left: 28px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 780px;
+  height: 100vh;
+  max-height: 950px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.28)),
+    url('ghaith-barbershop-interior.jpg') center/cover no-repeat;
+  padding: 120px 10%;
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: appear 1.4s ease;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 8vw, 105px);
+  line-height: .98;
+  font-weight: 600;
+}
+
+h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 2;
+  margin: 30px 0;
+  max-width: 450px;
+}
+
+.button {
+  display: inline-block;
+  padding: 17px 30px;
+  background: var(--gold);
+  color: #111;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s;
+  border: 1px solid var(--gold);
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.button-outline {
+  background: transparent;
+  color: white;
+  margin-left: 12px;
+}
+
+.button-outline:hover {
+  background: var(--gold);
+  color: black;
+}
+
+/* INFO BAR */
+
+.info-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #191919;
+  padding: 38px 8%;
+  border-bottom: 1px solid #333;
+}
+
+.info-item {
+  text-align: center;
+  border-right: 1px solid #444;
+}
+
+.info-item:last-child {
+  border: none;
+}
+
+.info-item h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+}
+
+.info-item p {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+/* GENERAL */
+
+section {
+  padding: 110px 10%;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 65px);
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+.gold-line {
+  height: 2px;
+  width: 65px;
+  background: var(--gold);
+  margin: 25px auto 55px;
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--light);
+  color: #171717;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  padding: 45px 25px;
+  text-align: center;
+  border: 1px solid #d5c9b5;
+  transition: .4s;
+  background: #fffdf8;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  background: #171717;
+  color: white;
+  border-color: var(--gold);
+}
+
+.service-icon {
+  color: var(--gold);
+  font-size: 38px;
+  margin-bottom: 22px;
+}
+
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-image {
+  min-height: 450px;
+  background: url('ghaith-barbershop-interior.jpg') center/cover;
+  border: 1px solid var(--gold);
+  box-shadow: 20px 20px 0 #272016;
+}
+
+.about-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  margin-bottom: 25px;
+}
+
+.about-text h2 span {
+  color: var(--gold);
+}
+
+.about-text p {
+  color: #aaa;
+  line-height: 2;
+  font-size: 14px;
+}
+
+/* RATING */
+
+.rating {
+  text-align: center;
+  background: #191919;
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 35px;
+  letter-spacing: 5px;
+  margin: 20px 0;
+}
+
+.rating-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 75px;
+  color: var(--gold);
+}
+
+.rating p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #eee8dd;
+  color: #171717;
+  text-align: center;
+}
+
+.contact .section-title {
+  color: #171717;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 45px;
+}
+
+.contact-card {
+  padding: 35px 20px;
+  background: white;
+  border: 1px solid #d8c8a9;
+}
+
+.contact-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.contact-card p {
+  color: #666;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.contact-card a {
+  color: #987638;
+  text-decoration: none;
+}
+
+/* MAP */
+
+.map {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  display: block;
+  filter: grayscale(100%);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 50px 20px;
+  text-align: center;
+  background: #101010;
+}
+
+footer .logo {
+  margin-bottom: 15px;
+}
+
+footer p {
+  font-size: 11px;
+  color: #777;
+  line-height: 2;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: all .9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+  nav {
+    padding: 0 5%;
+    height: 70px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav a {
+    display: none;
+  }
+
+  .hero {
+    min-height: 700px;
+    height: 90vh;
+    padding: 100px 7%;
+    background-position: center;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .button {
+    padding: 15px 18px;
+    font-size: 10px;
+  }
+
+  .info-bar {
+    padding: 30px 3%;
+  }
+
+  .info-item h3 {
+    font-size: 22px;
+  }
+
+  .info-item p {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  section {
+    padding: 75px 7%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-image {
+    min-height: 300px;
+  }
+
+  .about-text h2 {
+    font-size: 43px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rating-number {
+    font-size: 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">GHAITH G,B</div>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#services">SERVICES</a>
+    <a href="#about">ÜBER UNS</a>
+    <a href="#contact">KONTAKT</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">BARBERSHOP · PENZBERG</div>
+
+    <h1>
+      STYLE.<br>
+      CLASS.<br>
+      <span>PRECISION.</span>
+    </h1>
+
+    <p>
+      Willkommen bei Ghaith G,B Barbershop.
+      Entdecke professionelles Hairstyling
+      und deinen persönlichen Style in Penzberg.
+    </p>
+
+    <a class="button" href="tel:088569375418">
+      JETZT ANRUFEN
+    </a>
+
+    <a class="button button-outline"
+       href="#services">
+      SERVICES
+    </a>
+  </div>
+</header>
+
+<!-- INFO -->
+
+<div class="info-bar">
+  <div class="info-item">
+    <h3>4,9 ★</h3>
+    <p>GOOGLE BEWERTUNG</p>
+  </div>
+
+  <div class="info-item">
+    <h3>106</h3>
+    <p>REZENSIONEN</p>
+  </div>
+
+  <div class="info-item">
+    <h3>PENZBERG</h3>
+    <p>DEIN BARBERSHOP</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+  <div class="reveal">
+    <div class="section-label">UNSERE LEISTUNGEN</div>
+    <h2 class="section-title">Unsere Services</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="service-grid">
+
+    <div class="service-card reveal">
+      <div class="service-icon">✂</div>
+      <h3>Hairstyling</h3>
+      <p>Professionelles Hairstyling
+      für deinen persönlichen Look.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">◈</div>
+      <h3>Haare färben</h3>
+      <p>Neue Farbe und ein frischer
+      Look für dein Haar.</p>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">✧</div>
+      <h3>Augenbrauen</h3>
+      <p>Augenbrauen professionell
+      zupfen lassen.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <div class="about-image reveal"></div>
+
+  <div class="about-text reveal">
+    <div class="section-label" style="text-align:left">
+      GHAITH G,B BARBERSHOP
+    </div>
+
+    <h2>Dein Style.<br>
+      <span>Dein Auftritt.</span>
+    </h2>
+
+    <p>
+      Willkommen bei Ghaith G,B Barbershop
+      in Penzberg.
+
+      Entdecke unseren Salon in angenehmer
+      Atmosphäre und lass dich professionell
+      stylen.
+    </p>
+
+    <br>
+
+    <a class="button" href="tel:088569375418">
+      KONTAKT AUFNEHMEN
+    </a>
+  </div>
+
+</section>
+
+<!-- RATING -->
+
+<section class="rating reveal">
+  <div class="section-label">KUNDENBEWERTUNGEN</div>
+
+  <div class="rating-number">4,9 / 5</div>
+
+  <div class="stars">★★★★★</div>
+
+  <p>Basierend auf 106 Google-Rezensionen</p>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <div class="section-label">BESUCHE UNS</div>
+  <h2 class="section-title">Wir freuen uns auf dich.</h2>
+
+  <div class="gold-line"></div>
+
+  <div class="contact-grid">
+
+    <div class="contact-card">
+      <h3>Unsere Adresse</h3>
+      <p>
+        Bahnhofstraße 29<br>
+        82377 Penzberg
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Telefon</h3>
+      <p>
+        <a href="tel:088569375418">
+          08856 9375418
+        </a>
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Öffnungsstatus</h3>
+      <p>
+        Laut angezeigtem Eintrag geöffnet.<br>
+        Schließt um 19:00 Uhr.
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Standort</h3>
+      <p>
+        Ghaith G,B Barbershop<br>
+        Penzberg, Bayern
+      </p>
+    </div>
+
+  </div>
+
+  <a class="button"
+     href="https://www.google.com/maps/search/?api=1&query=Ghaith+G+B+Barbershop+Bahnhofstraße+29+82377+Penzberg"
+     target="_blank">
+    ROUTE BERECHNEN
+  </a>
+
+</section>
+
+<!-- MAP -->
+
+<iframe
+  class="map"
+  src="https://maps.google.com/maps?q=Bahnhofstra%C3%9Fe%2029%2C%2082377%20Penzberg&t=&z=15&ie=UTF8&iwloc=&output=embed"
+  loading="lazy"
+  title="Standort Ghaith G,B Barbershop">
+</iframe>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="logo">GHAITH G,B BARBERSHOP</div>
+
+  <p>
+    Bahnhofstraße 29 · 82377 Penzberg<br>
+    Telefon: 08856 9375418
+  </p>
+
+  <br>
+
+  <p>© 2026 Ghaith G,B Barbershop</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
